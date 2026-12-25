@@ -1,3 +1,4 @@
+import os
 import random
 from datetime import datetime, timedelta
 import pandas as pd
@@ -98,6 +99,10 @@ for i in range(1, order_count + 1):
 
 
 df = pd.DataFrame(rows)
-df.to_csv('/mnt/data/sales_dashboard_project/data/sales_data.csv', index=False)
+output_dir = os.path.join(os.path.dirname(__file__), '..', 'data')
+os.makedirs(output_dir, exist_ok=True)
+output_path = os.path.join(output_dir, 'sales_data.csv')
+df.to_csv(output_path, index=False)
 print(df.head())
 print('Rows:', len(df))
+print('Saved to', os.path.abspath(output_path))

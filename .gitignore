@@ -14,10 +14,6 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data files (böyükdürsə yükləmə)
-data/*.csv
-data/*.xlsx
-
 # Outputs
 outputs/
 

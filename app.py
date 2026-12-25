@@ -5,7 +5,6 @@ import streamlit as st
 st.set_page_config(page_title='Sales Analytics Dashboard', page_icon='📊', layout='wide')
 
 @st.cache_data
-
 def load_data():
     df = pd.read_csv('data/sales_data.csv', parse_dates=['order_date', 'ship_date'])
     df['month'] = df['order_date'].dt.to_period('M').astype(str)
